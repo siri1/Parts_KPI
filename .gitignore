@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# Generated reports (output)
+output/
+reports/
+temp/
+
+# Backup folders
+Nova pasta/
+Working Scripts/
+
+# Old/backup files
+*_old.py
+*bak.py
+*.backup_*
+
+# Archives
+*.zip

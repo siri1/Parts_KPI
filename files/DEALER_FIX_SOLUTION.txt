@@ -1,0 +1,98 @@
+SOLUTION: Fix Dealer Sheet & Email Chart
+=========================================
+
+PROBLEM FOUND:
+--------------
+Your config.py has dealer NAMES but CSV has dealer CODES
+
+config.py:  ['MONTE CAR', 'AJEFS', 'LOGOS EQUIPEMENT', 'MEGAUTO']
+CSV data:   ['d200001', 'c004494', etc.]
+
+They don't match! That's why the dealer sheet is missing.
+
+═══════════════════════════════════════════════════════════════════════
+
+🚀 QUICK FIX (Automatic):
+═══════════════════════════════════════════════════════════════════════
+
+python auto_fix_dealer_codes.py
+
+This will:
+✓ Search your CSV for the 4 dealer names
+✓ Find their actual Cliente codes
+✓ Automatically update config.py with correct codes
+✓ Create a backup of config.py
+
+Then test:
+  python diagnose_dealer_sheet.py  (should pass now)
+  python main.py  (should create dealer sheet)
+
+═══════════════════════════════════════════════════════════════════════
+
+📋 MANUAL FIX (If automatic fails):
+═══════════════════════════════════════════════════════════════════════
+
+STEP 1: Find the codes
+-----------------------
+python find_dealer_codes.py
+
+This shows you the actual Cliente codes for each dealer.
+
+STEP 2: Update config.py
+-------------------------
+Open config.py and change STRATEGIC_CLIENTS from:
+
+  STRATEGIC_CLIENTS = ['MONTE CAR', 'AJEFS', 'LOGOS EQUIPEMENT', 'MEGAUTO']
+
+To (use codes from step 1):
+
+  STRATEGIC_CLIENTS = [
+      'C004494',  # AJEFS
+      'C000494',  # MONTE CAR
+      'C000344',  # LOGOS
+      'C038541',  # MEGAUTO
+  ]
+
+Also add/update CLIENT_NAMES:
+
+  CLIENT_NAMES = {
+      'C004494': 'AJEFS',
+      'C000494': 'MONTE CAR',
+      'C000344': 'LOGOS EQUIPEMENT',
+      'C038541': 'MEGAUTO',
+  }
+
+STEP 3: Test
+------------
+  python diagnose_dealer_sheet.py
+  python main.py
+
+═══════════════════════════════════════════════════════════════════════
+
+AFTER FIXING DEALER CODES:
+═══════════════════════════════════════════════════════════════════════
+
+Fix the email chart issue:
+
+1. Copy dealer_chart_generator.py to your project
+2. Run: python patch_email_sender.py
+3. Run: python main.py
+
+Your email will now include the dealer chart!
+
+═══════════════════════════════════════════════════════════════════════
+
+FINAL RESULT:
+═══════════════════════════════════════════════════════════════════════
+
+✅ Excel Report:
+   • 10 sheets (removed "Vendas por Data" as requested)
+   • NEW: "Dealers Diários" sheet with daily sales for 4 dealers
+
+✅ Email Report:
+   • All existing charts
+   • NEW: Dealer chart (Vendas bars + GP% line)
+
+═══════════════════════════════════════════════════════════════════════
+
+Start with: python auto_fix_dealer_codes.py
